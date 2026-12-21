@@ -1,0 +1,40 @@
+{
+  "version": "v2-final-minstop-spread",
+  "parent_hash": "4df46b8cf89306bb80bce6874b2f2d26db5143d6be7f2c346fd646378012e2c0",
+  "model_sha256": "1b404643dc9bde0c2140b5324fd180365e994ed39d4e835c14d65af060ea2a4f",
+  "threshold": 0.678385,
+  "pairs": [
+    "EURUSD",
+    "AUDUSD",
+    "GBPUSD"
+  ],
+  "rr": {
+    "EURUSD": 0.9,
+    "AUDUSD": 0.9,
+    "GBPUSD": 1.5
+  },
+  "sessions": {
+    "EURUSD": "London+NY",
+    "AUDUSD": "all",
+    "GBPUSD": "all"
+  },
+  "min_stop_pips": 2.0,
+  "min_stop_rule": "skip when |entry-sl| < 2.0 pips OR |entry-sl| < 2.0 x entry spread; stop is never widened, never re-priced",
+  "gate_stage": "after model probability, before order",
+  "commission_usd_per_lot_rt": 7.0,
+  "risk_pct": 0.5,
+  "trials_considered": 216,
+  "min_stop_spread_mult": 2.0,
+  "ea_file": "TS_Shadow_v2.mq5",
+  "ea_sha256": "c3ca6c9453c1a230e6717e27da7727223cd0461c6aa83a8a925d31601f7dad66",
+  "model_file": "ts_model.txt",
+  "status": "frozen for prospective observation; NOT approved for funded deployment",
+  "frozen_at": "2026-12-07",
+  "arms": {
+    "v1_control": "prob >= 0.678385, no floor; hash 4df46b8c",
+    "v2a_approved": "prob >= threshold AND stop >= 2.0 pips; hash e7ddfa3d (audit rejected: spread>=stop cases survive)",
+    "v2b_deployed": "prob >= threshold AND stop >= 2.0 pips AND stop >= 2.0 x spread; this hash"
+  },
+  "observation_start": "2026.12.08",
+  "config_hash": "1beac27e233c0a57373022692395a243c4e0d9b5d2d5531722a1a840a39c0da0"
+}

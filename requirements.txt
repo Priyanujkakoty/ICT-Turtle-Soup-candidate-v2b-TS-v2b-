@@ -1,0 +1,5 @@
+numpy
+pandas
+scipy
+lightgbm
+MetaTrader5   # Windows only; needed only for the research rebuild scripts

@@ -1,0 +1,27 @@
+# MT5 runtime output / live state - never commit
+*.log
+ts_v2_signals_*.csv
+ts_v2_outcomes_*.csv
+ts_v2_exec_*.csv
+ts_v2_state.csv
+aquaguard_v1_state_*.csv
+aquaguard_v1_state.csv
+live_rows.csv
+mt5login.ini
+*.chr
+
+# logs and reports generated locally
+logs/
+*.htm
+*.html
+
+# python
+__pycache__/
+.venv/
+venv/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

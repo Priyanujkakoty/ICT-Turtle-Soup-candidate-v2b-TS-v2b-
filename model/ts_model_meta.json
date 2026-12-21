@@ -1,0 +1,57 @@
+{
+ "trained_on": [
+  "2021-01-06 03:15:00",
+  "2026-11-24 10:30:00"
+ ],
+ "n_train": 13158,
+ "features": [
+  "dir",
+  "sweep",
+  "atr_pct",
+  "risk_atr",
+  "risk_pct",
+  "dist_hi",
+  "dist_lo",
+  "hour",
+  "dow",
+  "bars_since_sweep",
+  "atr_ratio",
+  "atr_pctile",
+  "close_pos",
+  "bar_range_atr",
+  "ret20",
+  "ret100",
+  "ema_dist",
+  "cost_r",
+  "loss_streak",
+  "roll20"
+ ],
+ "rounds": 400,
+ "params": {
+  "objective": "binary",
+  "learning_rate": 0.03,
+  "num_leaves": 15,
+  "min_data_in_leaf": 80,
+  "feature_fraction": 0.7,
+  "bagging_fraction": 0.7,
+  "bagging_freq": 1,
+  "lambda_l2": 5.0,
+  "verbose": -1,
+  "seed": 7
+ },
+ "threshold": 0.6783854774715383,
+ "keep_fraction": 0.05,
+ "logit_shift": 0.0,
+ "sha256": "1b404643dc9bde0c2140b5324fd180365e994ed39d4e835c14d65af060ea2a4f",
+ "expected_select_rate": {
+  "2021": 0.05384957721406319,
+  "2022": 0.05840634125990822,
+  "2023": 0.04067948144836835,
+  "2024": 0.043457943925233646,
+  "2025": 0.06901217861975643,
+  "2026": 0.03125
+ },
+ "expected_net_ev": 0.9059636747641295,
+ "baseline_auc": 0.7770196199841044,
+ "frozen_on": "2026-12-04T23:04:59.974131+00:00"
+}
