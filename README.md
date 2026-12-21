@@ -54,6 +54,7 @@ are log-only equivalents for safe experimentation.
 | `data/risk/`, `data/pair_reports/` | prop-firm survival sims, per-pair performance |
 | `python/` | research pipeline (dataset builder, training/export, parity, replay, rebuild) |
 | `experiments/sweep_gate.py` | gate/threshold sweep + cadence — no MT5 needed |
+| `experiments/false_negative_audit.py` | rejection autopsy (research + live shadow), EV-gate policy test, calibration, habitat slices |
 | `scripts/compile.ps1` | local Windows MetaEditor compile (never VPS/Wine) |
 | `scripts/run_tester.ps1` | headless MT5 tester runner |
 | `ops/` | VPS monitoring scripts (verify / health / fill-capture / backup). Account id comes from env `TS_ACCOUNT` |
@@ -76,7 +77,17 @@ No MT5 required for gate/threshold work:
 pip install -r requirements.txt
 python experiments\sweep_gate.py            # forward-ledger gate sweep
 python experiments\sweep_gate.py --cadence  # scored ts_master cadence (in-sample!)
+python experiments\false_negative_audit.py  # rejection autopsy + EV-gate bake-off
+                                            # + calibration + habitat slices
+python experiments\false_negative_audit.py --live-dir C:\path\to\live_shadow_files
 ```
+
+The audit's headline checks (2026-12-21 run): the live shadow book's
+rejected pool lost money (near-miss band included), so the entry bar is
+protecting rather than starving; an EV-style gate (confidence × reward −
+cost) did *not* beat the current probability + stop/spread gates on the
+forward ledger; the model is roughly calibrated pooled but GBPUSD is weak
+at low confidence. Re-run `--live-dir` as the shadow book grows.
 
 The sweep's `thr=0` row reproduces the archived v2b arm exactly
 (304 trades, EV +0.3188R) — use it as the parity check before trusting
