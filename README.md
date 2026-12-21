@@ -57,6 +57,7 @@ are log-only equivalents for safe experimentation.
 | `experiments/false_negative_audit.py` | rejection autopsy (research + live shadow), EV-gate policy test, calibration, habitat slices |
 | `experiments/ict2022_model.py` | ICT 2022 mentorship model (bias → raid → MSS → FVG entry) mechanical backtest |
 | `experiments/ict2022_ml.py` | ML filtration over ICT 2022 setups (train ≤2023, validation 2024, test ≥2025) |
+| `experiments/ict2022_variants.py` | ICT 2022 variation search: 45 predefined variants screened on 2021–2024, finalists confirmed once on 2025–2026 |
 | `scripts/compile.ps1` | local Windows MetaEditor compile (never VPS/Wine) |
 | `scripts/run_tester.ps1` | headless MT5 tester runner |
 | `ops/` | VPS monitoring scripts (verify / health / fill-capture / backup). Account id comes from env `TS_ACCOUNT` |
@@ -111,6 +112,23 @@ test EV −0.093R → −0.007R keeping 33% of setups, but the validation-chosen
 subset is still negative in 2024 (−0.095R), so no split shows a positive
 edge. Filtration removes most of the bleeding; it does not create an edge
 in this setup family as defined.
+
+Variation search (`experiments/ict2022_variants.py`): 45 predefined
+variants (entry midpoint/edge/deep/market × stop raid/FVG/MSS-candle ×
+target liquidity/1.5R/2R/3R × swing 5/10 × bias any/aligned/opposed ×
+kill zone any/London/NY × Silver-Bullet hours × minimum FVG/target),
+screened on 2021–2024 only. Every single-axis change lost on the screen
+years except the Silver-Bullet-hours filter at +0.016R (n=128, noise
+level); a greedy combination reached only −0.009R on screen. On the
+untouched 2025–2026 test the base recipe was +0.058R and the greedy
+finalist +0.339R (n=76) — positive but inconsistent with their screen
+results, i.e. recent-regime luck, not a robust variant. The search also
+caught a simulation mirage: one "+156R" trade from a near-zero stop
+distance (entry retraced exactly to the raid extreme); a 2-pip minimum
+risk rule (mirroring TS v2b's gate) removes it. Conclusion: within this
+mechanical definition space no robust ICT 2022 variation was found; the
+discretionary model's edge, if any, lives in selections the fixed rules
+do not capture.
 
 The sweep's `thr=0` row reproduces the archived v2b arm exactly
 (304 trades, EV +0.3188R) — use it as the parity check before trusting
