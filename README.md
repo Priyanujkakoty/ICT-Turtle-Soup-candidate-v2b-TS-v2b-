@@ -56,6 +56,7 @@ are log-only equivalents for safe experimentation.
 | `experiments/sweep_gate.py` | gate/threshold sweep + cadence — no MT5 needed |
 | `experiments/false_negative_audit.py` | rejection autopsy (research + live shadow), EV-gate policy test, calibration, habitat slices |
 | `experiments/ict2022_model.py` | ICT 2022 mentorship model (bias → raid → MSS → FVG entry) mechanical backtest |
+| `experiments/ict2022_ml.py` | ML filtration over ICT 2022 setups (train ≤2023, validation 2024, test ≥2025) |
 | `scripts/compile.ps1` | local Windows MetaEditor compile (never VPS/Wine) |
 | `scripts/run_tester.ps1` | headless MT5 tester runner |
 | `ops/` | VPS monitoring scripts (verify / health / fill-capture / backup). Account id comes from env `TS_ACCOUNT` |
@@ -100,6 +101,16 @@ the gap carry adverse selection — but still negative on every pair. The
 discretionary model relies on HTF bias judgement, setup selectivity, and
 trade management that a fixed rule set does not reproduce; as a standalone
 systematic arm it does not clear the bar next to TS v2b.
+
+ML filtration (`experiments/ict2022_ml.py`, M15 setups 2021–2026, 1,739
+setups, market entry for every event): unfiltered setups lose in every
+split (test 2025–26: −0.093R/trade). A win/lose classifier chosen on 2024
+validation lifts test win rate 48% → 69% but leaves EV unchanged (−0.093R)
+— it learns to pick small wins. A profit-regression filter does better:
+test EV −0.093R → −0.007R keeping 33% of setups, but the validation-chosen
+subset is still negative in 2024 (−0.095R), so no split shows a positive
+edge. Filtration removes most of the bleeding; it does not create an edge
+in this setup family as defined.
 
 The sweep's `thr=0` row reproduces the archived v2b arm exactly
 (304 trades, EV +0.3188R) — use it as the parity check before trusting
