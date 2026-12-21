@@ -55,6 +55,7 @@ are log-only equivalents for safe experimentation.
 | `python/` | research pipeline (dataset builder, training/export, parity, replay, rebuild) |
 | `experiments/sweep_gate.py` | gate/threshold sweep + cadence — no MT5 needed |
 | `experiments/false_negative_audit.py` | rejection autopsy (research + live shadow), EV-gate policy test, calibration, habitat slices |
+| `experiments/ict2022_model.py` | ICT 2022 mentorship model (bias → raid → MSS → FVG entry) mechanical backtest |
 | `scripts/compile.ps1` | local Windows MetaEditor compile (never VPS/Wine) |
 | `scripts/run_tester.ps1` | headless MT5 tester runner |
 | `ops/` | VPS monitoring scripts (verify / health / fill-capture / backup). Account id comes from env `TS_ACCOUNT` |
@@ -88,6 +89,17 @@ protecting rather than starving; an EV-style gate (confidence × reward −
 cost) did *not* beat the current probability + stop/spread gates on the
 forward ledger; the model is roughly calibrated pooled but GBPUSD is weak
 at low confidence. Re-run `--live-dir` as the shadow book grows.
+
+ICT 2022 model test (`experiments/ict2022_model.py`, M5 2025-01→2026-10,
+EURUSD/GBPUSD/AUDUSD, real spreads, textbook rules, no tuning): the
+mechanical raid → MSS → FVG sequence has no edge in this window. Canonical
+midpoint entry: 250 trades, 25.2% wins, −0.35R/trade. Edge entry, market
+entry on the shift, wider swing, and no-bias ablation all land between
+−0.25R and −0.44R. Market entry (no retrace) is least bad — limit fills at
+the gap carry adverse selection — but still negative on every pair. The
+discretionary model relies on HTF bias judgement, setup selectivity, and
+trade management that a fixed rule set does not reproduce; as a standalone
+systematic arm it does not clear the bar next to TS v2b.
 
 The sweep's `thr=0` row reproduces the archived v2b arm exactly
 (304 trades, EV +0.3188R) — use it as the parity check before trusting
