@@ -150,6 +150,24 @@ promotion cycle. Caveat: new-pair features approximate the research
 builder (same sweep machine, flat costs) — production would rebuild
 with the exact pipeline.
 
+**Production-exact rebuild + candidate (Dec 2026, local only).**
+Rebuilt with the exact research pipeline incl. real per-bar spreads
+(`experiments/prod_rebuild_pooled.py`), retrained
+(`experiments/prod_train_pool.py`, 162 trees, bar 0.591581 chosen on
+2025 validation), exported in the production flat format with a
+logit-offset solve — parity vs LightGBM max error **0.000e+00** on the
+sample (gate &lt;1e-6). Gate-corrected 2026 test (probability bar + both
+v2b stop/spread gates, `experiments/shadow_package.py`): 232 kept
+trades, 77.6% wins, **+0.349R EV**, Sharpe/trade 0.39, positive on all
+nine pairs, ~4.6 trades/week across nine pairs (1.55/week on the three
+incumbents alone — frequency gain comes from the new pairs, not from
+loosening). Yen-pair audit: money sizing already uses broker tick
+value (correct for JPY); only the $7/lot research commission constant
+needs a per-pair note. **Shadow package prepared** (log-only presets
+for the six new pairs, `InpMode=0`, `InpAllowReal=false`, model
+`ts_model_pooled.txt`) — not deployed. Live VPS, EA and frozen model
+untouched throughout.
+
 The sweep's `thr=0` row reproduces the archived v2b arm exactly
 (304 trades, EV +0.3188R) — use it as the parity check before trusting
 any variant. Cadence mode scores the training table itself, so it answers
