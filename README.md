@@ -58,6 +58,8 @@ are log-only equivalents for safe experimentation.
 | `experiments/ict2022_model.py` | ICT 2022 mentorship model (bias → raid → MSS → FVG entry) mechanical backtest |
 | `experiments/ict2022_ml.py` | ML filtration over ICT 2022 setups (train ≤2023, validation 2024, test ≥2025) |
 | `experiments/ict2022_variants.py` | ICT 2022 variation search: 45 predefined variants screened on 2021–2024, finalists confirmed once on 2025–2026 |
+| `experiments/newpair_screen.py` | Frozen-model extrapolation screen on six unseen pairs (negative result) |
+| `experiments/pooled_retrain.py` | Pooled 9-pair retrain: train ≤2024, threshold on 2025, test 2026 untouched |
 | `scripts/compile.ps1` | local Windows MetaEditor compile (never VPS/Wine) |
 | `scripts/run_tester.ps1` | headless MT5 tester runner |
 | `ops/` | VPS monitoring scripts (verify / health / fill-capture / backup). Account id comes from env `TS_ACCOUNT` |
@@ -129,6 +131,24 @@ risk rule (mirroring TS v2b's gate) removes it. Conclusion: within this
 mechanical definition space no robust ICT 2022 variation was found; the
 discretionary model's edge, if any, lives in selections the fixed rules
 do not capture.
+
+**New-pairs study (Dec 2026).** The frozen incumbent model does not
+transfer: on six unseen pairs (USDJPY, EURGBP, USDCHF, NZDUSD, USDCAD,
+GBPJPY; ~2,200 setups each, 2022–2026) its gated trades lost
+−0.27R to −0.43R per trade with flat confidence calibration
+(`experiments/newpair_screen.py`). A pooled retrain including all nine
+pairs (26,954 setups; incumbents with real-spread pricing, new pairs
+with flat 1.27-pip costs) was tested honestly — train ≤2024, threshold
+chosen on 2025, 2026 untouched: the pooled model kept 277 of 5,174 test
+setups at 76.2% wins, **+0.312R/trade**, positive on **all nine pairs**
+(+0.18R to +0.65R), where the frozen model lost on every new pair. The
+validation year was near-breakeven (+0.011R), so the edge is real but
+modest and unstable across regimes. State-feature leakage was audited
+and ruled out (0 mismatches). This is a research candidate only: the
+live model/EA/config remain frozen until a full parity + shadow
+promotion cycle. Caveat: new-pair features approximate the research
+builder (same sweep machine, flat costs) — production would rebuild
+with the exact pipeline.
 
 The sweep's `thr=0` row reproduces the archived v2b arm exactly
 (304 trades, EV +0.3188R) — use it as the parity check before trusting
